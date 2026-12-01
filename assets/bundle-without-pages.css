@@ -6739,7 +6739,6 @@ touch-detection {
   }
 }
 .case-tile-teaser {
-  container-type: inline-size;
   width: 100%;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -6748,6 +6747,9 @@ touch-detection {
   -webkit-box-direction: normal;
       -ms-flex-direction: column;
           flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   padding: 1.44rem;
   color: #004153;
   background-size: cover;
@@ -6768,6 +6770,8 @@ touch-detection {
   -webkit-box-pack: justify;
       -ms-flex-pack: justify;
           justify-content: space-between;
+  width: 100%;
+  max-width: max(34.9431249312rem, 50%);
   padding: 1.44rem 0.5787037037rem;
   text-align: center;
   background-color: #fff;
@@ -6854,16 +6858,6 @@ touch-detection {
 @media screen and (min-width: 75rem) {
   .case-tile-teaser {
     padding: 3.919104rem;
-  }
-}
-@container (min-width: 29.119270776rem) {
-  .case-tile-teaser .case-tile-teaser__content {
-    max-width: 29.119270776rem;
-  }
-}
-@container (min-width: 50rem) {
-  .case-tile-teaser .case-tile-teaser__content {
-    max-width: 50%;
   }
 }
 
