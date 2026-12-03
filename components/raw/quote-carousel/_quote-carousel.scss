@@ -1,4 +1,9 @@
 quote-carousel {
   @include carousel-base;
   @include carousel-side-controls;
+
+  // The quote stage gets the article column width, the arrows sit beside it.
+  width: 100%;
+  max-width: calc(#{$default-page-layout-content-width-md} + 2 * (#{$carousel-control-size-large} + #{$spacer-base}));
+  margin-inline: auto;
 }

@@ -204,6 +204,7 @@ $carousel-segment-hit-height: 1.5rem;
 $carousel-segment-color: $brand-gray-75;
 $carousel-segment-hover-color: $brand-apricot;
 $carousel-segment-active-color: $brand-petrol;
+$carousel-segment-track-color: $brand-petrol-25;
 $carousel-toggle-size: 1.7rem;
 $carousel-toggle-icon-size: 0.6rem;
 
@@ -266,6 +267,8 @@ $carousel-toggle-icon-size: 0.6rem;
 
   [aria-current='true'] > & {
     height: $carousel-segment-active-height;
+
+    background-color: $carousel-segment-track-color;
   }
 
   [aria-current='true'] > &::after {

@@ -307,6 +307,11 @@
                                 <pre><span class="hljs-selector-tag">quote</span>-carousel {
   <span class="hljs-keyword">@include</span> carousel-base;
   <span class="hljs-keyword">@include</span> carousel-side-controls;
+
+  <span class="hljs-comment">// The quote stage gets the article column width, the arrows sit beside it.</span>
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>;
+  <span class="hljs-attribute">max-width</span>: <span class="hljs-built_in">calc</span>(#{<span class="hljs-variable">$default-page-layout-content-width-md</span>} + <span class="hljs-number">2</span> * (#{$carousel-control-size-large} + #{$spacer-base}));
+  <span class="hljs-attribute">margin-inline</span>: auto;
 }
 </pre>
                             </code>
@@ -324,7 +329,7 @@
                 </li>
                 <li class="Meta-item">
                     <strong class="Meta-key">Size:</strong>
-                    <span class="Meta-value">80 Bytes</span>
+                    <span class="Meta-value">316 Bytes</span>
                 </li>
             </ul>
         </div>
@@ -8655,7 +8660,7 @@ a subclass of <code>Carousel</code>, so existing imports keep working.</p>
                     <dt class="Tree-asideTerm">Built on:</dt>
                     <dd class="Tree-asideDescription">
                         
-                            <time datetime="2026-12-03T14:04:57.066Z">
+                            <time datetime="2026-12-03T14:22:23.973Z">
                                 12/3/2026
                             </time>
                         

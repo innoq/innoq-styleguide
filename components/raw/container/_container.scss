@@ -2,6 +2,8 @@
 
 .container-xl,
 %container-xl,
+.container-lg,
+%container-lg,
 .container-md,
 %container-md {
   display: flex;
@@ -19,6 +21,11 @@
 .container-xl,
 %container-xl {
   max-width: $default-page-layout-content-width-xl;
+}
+
+.container-lg,
+%container-lg {
+  max-width: $default-page-layout-content-width-lg;
 }
 
 .container-md,

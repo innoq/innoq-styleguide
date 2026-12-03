@@ -4796,6 +4796,7 @@ summary {
 }
 [aria-current=true] > .carousel__segment-fill {
   height: 4px;
+  background-color: #bfcfd4;
 }
 [aria-current=true] > .carousel__segment-fill::after {
   -webkit-transform: scaleX(1);
@@ -5559,6 +5560,11 @@ quote-carousel .carousel__btn {
 quote-carousel .carousel__icon {
   width: 0.85rem;
   height: 0.85rem;
+}
+quote-carousel {
+  width: 100%;
+  max-width: calc(50rem + 2 * (2.5rem + 2.0736rem));
+  margin-inline: auto;
 }
 
 super-quote > blockquote > p,
@@ -10268,6 +10274,7 @@ form > * + *,
 
 .container-xl,
 .contact-person,
+.container-lg,
 .container-md,
 .conclusion-wrapper,
 .tag-section {
@@ -10287,6 +10294,7 @@ form > * + *,
 }
 .container-xl > * + *,
 .contact-person > * + *,
+.container-lg > * + *,
 .container-md > * + *,
 .conclusion-wrapper > * + *,
 .tag-section > * + * {
@@ -10296,6 +10304,10 @@ form > * + *,
 .container-xl,
 .contact-person {
   max-width: 90.25rem;
+}
+
+.container-lg {
+  max-width: 68rem;
 }
 
 .container-md,
