@@ -329,6 +329,43 @@
     <span class="hljs-attribute">min-height</span>: <span class="hljs-number">20rem</span>;
   }
 }
+
+<span class="hljs-variable">$landing-page-header-compact-padding</span>: <span class="hljs-number">4rem</span>;
+
+<span class="hljs-selector-class">.landing-page-header__actions</span> {
+  <span class="hljs-attribute">display</span>: flex;
+  <span class="hljs-attribute">flex-wrap</span>: wrap;
+  <span class="hljs-attribute">gap</span>: <span class="hljs-variable">$spacer-sm</span>;
+  <span class="hljs-attribute">justify-content</span>: center;
+  <span class="hljs-attribute">padding-top</span>: <span class="hljs-variable">$spacer-xs</span>;
+
+  <span class="hljs-selector-class">.btn</span> {
+    <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-selector-tag">text</span>-align: center;
+  }
+}
+
+<span class="hljs-selector-class">.landing-page-header--compact</span> {
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">@media</span> screen <span class="hljs-keyword">and</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-variable">$grid-breakpoint-md</span>) {
+    <span class="hljs-attribute">min-height</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">padding-top</span>: <span class="hljs-variable">$spacer-md</span>;
+
+    <span class="hljs-selector-class">.landing-page-header__body</span> {
+      <span class="hljs-attribute">padding</span>: <span class="hljs-variable">$landing-page-header-compact-padding</span> <span class="hljs-built_in">clamp</span>(#{<span class="hljs-variable">$spacer-base</span>}, <span class="hljs-number">5vw</span>, #{<span class="hljs-variable">$landing-page-header-compact-padding</span>});
+    }
+
+    <span class="hljs-selector-class">.landing-page-header__title</span> {
+      <span class="hljs-attribute">padding-bottom</span>: <span class="hljs-variable">$spacer-md</span>;
+    }
+
+    <span class="hljs-selector-class">.landing-page-header__text</span> {
+      <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-variable">$spacer-base</span>;
+    }
+  }
+}
 </pre>
                             </code>
                             
@@ -345,7 +382,7 @@
                 </li>
                 <li class="Meta-item">
                     <strong class="Meta-key">Size:</strong>
-                    <span class="Meta-value">1.7 KB</span>
+                    <span class="Meta-value">2.4 KB</span>
                 </li>
             </ul>
         </div>
@@ -3161,6 +3198,40 @@
         <li class="Tree-item Tree-entity" data-role="item">
             <a
                 class="Tree-entityLink"
+                href="./carousel.html"
+                data-role="tree-link"
+                
+                data-pjax
+                data-test="carousel"
+                data-handle="carousel"
+            >
+                <span>Carousel</span>
+                
+
+<div class="Status Status--unlabelled">
+
+<div class="Status-dots">
+
+
+<span class="Status-dot" style="border-color: #29CC29;" title="Ready"></span>
+
+
+</div>
+
+</div>
+
+
+            </a>
+        </li>
+        
+    
+        
+        
+        
+        
+        <li class="Tree-item Tree-entity" data-role="item">
+            <a
+                class="Tree-entityLink"
                 href="./color-container.html"
                 data-role="tree-link"
                 
@@ -3813,6 +3884,40 @@
         <li class="Tree-item Tree-entity" data-role="item">
             <a
                 class="Tree-entityLink"
+                href="./focus-stage.html"
+                data-role="tree-link"
+                
+                data-pjax
+                data-test="focus-stage"
+                data-handle="focus-stage"
+            >
+                <span>Focus Stage</span>
+                
+
+<div class="Status Status--unlabelled">
+
+<div class="Status-dots">
+
+
+<span class="Status-dot" style="border-color: #29CC29;" title="Ready"></span>
+
+
+</div>
+
+</div>
+
+
+            </a>
+        </li>
+        
+    
+        
+        
+        
+        
+        <li class="Tree-item Tree-entity" data-role="item">
+            <a
+                class="Tree-entityLink"
                 href="./footnote-section.html"
                 data-role="tree-link"
                 
@@ -3957,6 +4062,40 @@
                 data-handle="info-note"
             >
                 <span>Info Note</span>
+                
+
+<div class="Status Status--unlabelled">
+
+<div class="Status-dots">
+
+
+<span class="Status-dot" style="border-color: #29CC29;" title="Ready"></span>
+
+
+</div>
+
+</div>
+
+
+            </a>
+        </li>
+        
+    
+        
+        
+        
+        
+        <li class="Tree-item Tree-entity" data-role="item">
+            <a
+                class="Tree-entityLink"
+                href="./logo-marquee.html"
+                data-role="tree-link"
+                
+                data-pjax
+                data-test="logo-marquee"
+                data-handle="logo-marquee"
+            >
+                <span>Logo Marquee</span>
                 
 
 <div class="Status Status--unlabelled">
@@ -5511,6 +5650,40 @@
                 data-handle="text-grid"
             >
                 <span>Text Grid</span>
+                
+
+<div class="Status Status--unlabelled">
+
+<div class="Status-dots">
+
+
+<span class="Status-dot" style="border-color: #29CC29;" title="Ready"></span>
+
+
+</div>
+
+</div>
+
+
+            </a>
+        </li>
+        
+    
+        
+        
+        
+        
+        <li class="Tree-item Tree-entity" data-role="item">
+            <a
+                class="Tree-entityLink"
+                href="./text-image-box.html"
+                data-role="tree-link"
+                
+                data-pjax
+                data-test="text-image-box"
+                data-handle="text-image-box"
+            >
+                <span>Text Image Box</span>
                 
 
 <div class="Status Status--unlabelled">
@@ -8499,8 +8672,8 @@
                     <dt class="Tree-asideTerm">Built on:</dt>
                     <dd class="Tree-asideDescription">
                         
-                            <time datetime="2026-12-01T12:38:39.903Z">
-                                12/1/2026
+                            <time datetime="2026-12-03T11:54:22.797Z">
+                                12/3/2026
                             </time>
                         
                     </dd>

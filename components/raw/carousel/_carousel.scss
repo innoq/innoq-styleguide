@@ -1,0 +1,192 @@
+$carousel-gap: $spacer-md;
+$carousel-control-size: 2rem;
+$carousel-control-size-large: 2.5rem;
+$carousel-icon-size: 0.7rem;
+$carousel-icon-size-large: 0.85rem;
+$carousel-counter-min-width: 3rem;
+$carousel-control-color: $brand-gray-50;
+$carousel-control-active-color: $brand-secondary;
+$carousel-transition: color 0.3s ease;
+
+@mixin carousel-base {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  [data-carousel-track] {
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    overflow-x: auto;
+    display: flex;
+    gap: $carousel-gap;
+
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+
+    > * {
+      scroll-snap-align: start;
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+  }
+
+  &.carousel--enhanced [data-carousel-track] {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .carousel__controls {
+    display: flex;
+    order: 1;
+    gap: $spacer-xs;
+    align-items: center;
+    justify-content: center;
+    margin-top: $spacer-md;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+@mixin carousel-side-controls {
+  &.carousel--enhanced:not(.carousel--static) {
+    display: grid;
+    grid-template-areas:
+      'track track'
+      'prev next';
+    grid-template-columns: 1fr 1fr;
+    gap: $spacer-md $spacer-xs;
+
+    .carousel__controls {
+      display: contents;
+    }
+
+    [data-carousel-track] {
+      grid-area: track;
+    }
+
+    .carousel__btn--prev {
+      grid-area: prev;
+      justify-self: end;
+    }
+
+    .carousel__btn--next {
+      grid-area: next;
+      justify-self: start;
+    }
+
+    @media screen and (min-width: $grid-breakpoint-md) {
+      grid-template-areas: 'prev track next';
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: $spacer-base;
+      align-items: center;
+
+      .carousel__btn--prev,
+      .carousel__btn--next {
+        justify-self: center;
+      }
+    }
+  }
+
+  [data-carousel-track] {
+    align-items: flex-start;
+  }
+
+  .carousel__btn {
+    width: $carousel-control-size-large;
+    height: $carousel-control-size-large;
+  }
+
+  .carousel__icon {
+    width: $carousel-icon-size-large;
+    height: $carousel-icon-size-large;
+  }
+}
+
+.carousel {
+  @include carousel-base;
+}
+
+.carousel--two-up [data-carousel-track] > * {
+  @media screen and (min-width: $grid-breakpoint-md) {
+    flex-basis: calc((100% - #{$carousel-gap}) / 2);
+
+    &:nth-child(2n) {
+      scroll-snap-align: none;
+    }
+  }
+}
+
+.carousel--side-controls {
+  @include carousel-side-controls;
+}
+
+.carousel__btn {
+  cursor: pointer;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: $carousel-control-size;
+  height: $carousel-control-size;
+  padding: 0;
+
+  color: $carousel-control-color;
+
+  appearance: none;
+  background: none;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+
+  transition: $carousel-transition;
+
+  &:hover:not(:disabled),
+  &:focus-visible {
+    color: $carousel-control-active-color;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+
+  @media (forced-colors: active) {
+    border-color: ButtonText;
+  }
+}
+
+.carousel__icon {
+  display: block;
+  width: $carousel-icon-size;
+  height: $carousel-icon-size;
+  background-color: currentcolor;
+
+  @media (forced-colors: active) {
+    background-color: ButtonText;
+  }
+}
+
+.carousel__icon--prev {
+  clip-path: polygon(70% 0, 85% 15%, 50% 50%, 85% 85%, 70% 100%, 20% 50%);
+}
+
+.carousel__icon--next {
+  clip-path: polygon(30% 0, 15% 15%, 50% 50%, 15% 85%, 30% 100%, 80% 50%);
+}
+
+.carousel__counter {
+  @extend %heading-font-regular;
+
+  min-width: $carousel-counter-min-width;
+  font-size: $font-size-xs;
+  color: $brand-gray-75;
+  text-align: center;
+}

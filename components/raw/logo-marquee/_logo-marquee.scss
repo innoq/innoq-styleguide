@@ -1,0 +1,123 @@
+$logo-marquee-gap: $spacer-xl;
+$logo-marquee-logo-height: 3.25rem;
+$logo-marquee-logo-max-width: 11rem;
+$logo-marquee-logo-opacity: 0.75;
+$logo-marquee-fade: 8%;
+$logo-marquee-duration: 90s;
+
+logo-marquee,
+.logo-marquee {
+  --logo-marquee-duration: #{$logo-marquee-duration};
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.logo-marquee__window {
+  width: 100%;
+}
+
+.logo-marquee__track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.logo-marquee__list {
+  @extend %list-unstyled;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacer-lg $logo-marquee-gap;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0 calc(#{$logo-marquee-gap} / 2);
+
+  li {
+    margin: 0;
+  }
+}
+
+.logo-marquee__logo {
+  display: block;
+
+  width: auto;
+  max-width: $logo-marquee-logo-max-width;
+  height: $logo-marquee-logo-height;
+
+  opacity: $logo-marquee-logo-opacity;
+  filter: grayscale(1);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+
+  @media (forced-colors: active) {
+    opacity: 1;
+    filter: none;
+    mix-blend-mode: normal;
+  }
+}
+
+.logo-marquee[data-running],
+logo-marquee[data-running] {
+  .logo-marquee__window {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 $logo-marquee-fade,
+      #000 (100% - $logo-marquee-fade),
+      transparent
+    );
+  }
+
+  .logo-marquee__track {
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: logo-marquee-scroll var(--logo-marquee-duration) linear infinite;
+  }
+
+  .logo-marquee__list {
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+  }
+
+  .logo-marquee__window:hover .logo-marquee__track,
+  .logo-marquee__window:focus-within .logo-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+.logo-marquee[data-paused] .logo-marquee__track,
+logo-marquee[data-paused] .logo-marquee__track {
+  animation-play-state: paused;
+}
+
+.logo-marquee__toggle {
+  margin-top: $spacer-md;
+}
+
+.logo-marquee__icon {
+  display: block;
+  width: $carousel-icon-size;
+  height: $carousel-icon-size;
+  background-color: currentcolor;
+  clip-path: polygon(10% 0, 40% 0, 40% 100%, 10% 100%, 10% 0, 60% 0, 90% 0, 90% 100%, 60% 100%, 60% 0);
+
+  [aria-pressed='true'] > & {
+    clip-path: polygon(20% 0, 95% 50%, 20% 100%);
+  }
+
+  @media (forced-colors: active) {
+    background-color: ButtonText;
+  }
+}
+
+@keyframes logo-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
