@@ -1,0 +1,39 @@
+title: Problem → Lösung
+status: ready
+context:
+  label: Typische Situationen
+  problemLabel: Wenn es bei Ihnen so klingt …
+  solutionLabel: … dann
+  situations:
+    - question: Kommen Ihre Teams noch zum Entwickeln?
+      quote: „Unsere Teams verbringen mehr Zeit mit Pipelines, Tickets und Freigaben als mit ihrem Produkt.“
+      headline: Entwicklungsplattform gezielt ausbauen
+      text: Wir finden mit Ihren Teams heraus, wo wiederkehrende Aufgaben am meisten bremsen. Dafür bauen wir Ihre interne Entwicklungsplattform gezielt aus oder schaffen die benötigten Self-Service-Abläufe schrittweise.
+      link: Interne Entwicklungsplattformen
+    - question: Sind Ihre Releases unnötig riskant?
+      quote: „Was in der Testumgebung funktioniert, scheitert bei uns trotzdem in Produktion.“
+      headline: Umgebungen und Deployments standardisieren
+      text: Wir erarbeiten mit Ihnen eine klare Zielarchitektur und gemeinsame Standards für Umgebungen und Deployments. Darauf aufbauend machen wir Umgebungen reproduzierbar und automatisieren Build-, Deployment- und Testschritte.
+      link: Software zuverlässig betreibbar machen
+    - question: Will Ihre Cloud-Migration nicht enden?
+      quote: „Die Hälfte läuft in der Cloud. Den Rest betreiben wir parallel weiter – und zahlen doppelt.“
+      headline: Migration zu Ende bringen
+      text: Wir prüfen mit Ihnen Zielarchitektur und Abhängigkeiten und planen die verbleibenden Migrationsschritte. Ihre Teams begleiten wir bei der Umsetzung bis zum Abschluss.
+      link: Cloud-Strategie und Migration
+    - question: Tragen Ihre Teams zu viel Verantwortung?
+      quote: „Unsere Teams sollen immer mehr selbst verantworten. Aber niemand hat geklärt, wer wofür zuständig ist.“
+      headline: Verantwortlichkeiten klar verteilen
+      text: Wir klären mit Ihnen, welche Verantwortung bei den Entwicklungsteams bleibt und welche Leistungen Plattform- und Spezialistenteams übernehmen. Dabei stimmen wir Aufgaben, Entscheidungsbefugnisse und Zusammenarbeit aufeinander ab.
+      link: 'Training: Cloud-Native Teams'
+notes: |
+  A typical customer statement ("Wenn es bei Ihnen so klingt …") on the left,
+  an arrow, and what INNOQ does about it ("… dann") in a petrol box on the
+  right. Below 60rem the two parts stack and the arrow is hidden. A single
+  `.problem-solution` works on its own.
+
+  Several of them run in a `content-carousel` (see the Carousel component) with
+  `data-progress` and `data-autoplay="8000"`: one clickable line per slide
+  fills while the slide is shown, then the carousel slides on and starts over
+  after the last one. `data-carousel-label` on each slide names its line for
+  screen readers. Clicking a line stops the rotation; the play button below
+  starts it again on the current slide.

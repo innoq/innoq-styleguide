@@ -27,7 +27,19 @@ notes: |
   The `<content-carousel>` element adds previous/next buttons above the track in
   the DOM (shown below it), an optional page counter (`data-counter`) and a
   polite live region. Buttons move one page at a time and are disabled at both
-  ends; nothing moves on its own. Controls are hidden when everything fits.
+  ends. Controls are hidden when everything fits.
+
+  Options:
+  - `data-progress`: one clickable line per page instead of the arrows. A slide
+    can name its line with `data-carousel-label`.
+  - `data-autoplay` (delay in ms, default 8000): slides on by itself and starts
+    over after the last page; with `data-progress` the current line fills over
+    that time. Adds a pause/play button, first in the tab order (WCAG 2.2.2).
+    Hovering or focusing the slides holds it, clicking a line or arrow, swiping
+    or scrolling stops it, and play restarts the timer on the current page. It never
+    starts with `prefers-reduced-motion` and only runs while visible.
+  - `data-progress` replaces arrows and counter (`data-counter` is ignored) and
+    is not meant to be combined with `carousel--side-controls`.
 
   Every child of `[data-carousel-track]` is a slide and gets `role="group"`,
   `aria-roledescription` and a position label unless it already has them.
@@ -39,4 +51,5 @@ notes: |
     is as tall as the tallest slide, so the page never jumps.
 
   Labels (`data-label-previous`, `data-label-next`, `data-label-slide`,
-  `data-label-position` with `{current}`/`{total}`) default to German.
+  `data-label-position` with `{current}`/`{total}`, `data-label-pause`,
+  `data-label-play`, `data-label-progress`) default to German.

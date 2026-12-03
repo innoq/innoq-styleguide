@@ -1,0 +1,24 @@
+<content-carousel class="carousel problem-solution-carousel" data-progress data-autoplay="8000" role="region" aria-roledescription="Karussell" aria-label="{{label}}">
+    <div data-carousel-track>
+        {{#each situations}}
+        <div class="problem-solution" data-carousel-label="{{this.question}}">
+            <div class="problem-solution__problem">
+                <p class="problem-solution__label">{{../problemLabel}}</p>
+                <blockquote class="problem-solution__quote">{{this.quote}}</blockquote>
+            </div>
+            <div class="problem-solution__arrow" aria-hidden="true">
+                <span class="problem-solution__arrow-line"></span>
+                <svg class="problem-solution__arrow-head" width="14" height="24" viewBox="0 0 14 24" fill="none">
+                    <path d="M2 3l9 9-9 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="problem-solution__solution">
+                <p class="problem-solution__label">{{../solutionLabel}}</p>
+                <h3 class="problem-solution__headline">{{this.headline}}</h3>
+                <p class="problem-solution__text">{{this.text}}</p>
+                <a class="btn btn--cta btn--cta--inverted btn--xsmall" href="#">{{this.link}}</a>
+            </div>
+        </div>
+        {{/each}}
+    </div>
+</content-carousel>
