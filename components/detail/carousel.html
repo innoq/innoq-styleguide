@@ -366,13 +366,17 @@
   <span class="hljs-attribute">flex-direction</span>: column;
   <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>;
 
+  <span class="hljs-comment">// The track clips overflow, so it leaves room for the hover glow of tiles.</span>
   <span class="hljs-selector-attr">[data-carousel-track]</span> {
     <span class="hljs-attribute">scroll-behavior</span>: smooth;
     <span class="hljs-attribute">scroll-snap-type</span>: x mandatory;
+    <span class="hljs-attribute">scroll-padding-inline</span>: <span class="hljs-variable">$box-shadow-glow-size</span>;
     <span class="hljs-attribute">overscroll-behavior-x</span>: contain;
     <span class="hljs-attribute">overflow-x</span>: auto;
     <span class="hljs-attribute">display</span>: flex;
     <span class="hljs-attribute">gap</span>: <span class="hljs-variable">$carousel-gap</span>;
+    <span class="hljs-attribute">margin</span>: (-<span class="hljs-variable">$box-shadow-glow-size</span>);
+    <span class="hljs-attribute">padding</span>: <span class="hljs-variable">$box-shadow-glow-size</span>;
 
     <span class="hljs-keyword">@media</span> (<span class="hljs-attribute">prefers-reduced-motion</span>: reduce) {
       <span class="hljs-attribute">scroll-behavior</span>: auto;
@@ -559,7 +563,7 @@
                 </li>
                 <li class="Meta-item">
                     <strong class="Meta-key">Size:</strong>
-                    <span class="Meta-value">3.8 KB</span>
+                    <span class="Meta-value">4 KB</span>
                 </li>
             </ul>
         </div>
@@ -9082,7 +9086,7 @@ is as tall as the tallest slide, so the page never jumps.</li>
                     <dt class="Tree-asideTerm">Built on:</dt>
                     <dd class="Tree-asideDescription">
                         
-                            <time datetime="2026-12-03T11:54:22.797Z">
+                            <time datetime="2026-12-03T13:09:20.827Z">
                                 12/3/2026
                             </time>
                         

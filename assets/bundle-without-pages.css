@@ -4559,12 +4559,15 @@ summary {
   scroll-behavior: smooth;
   -ms-scroll-snap-type: x mandatory;
       scroll-snap-type: x mandatory;
+  scroll-padding-inline: 5px;
   overscroll-behavior-x: contain;
   overflow-x: auto;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 1.44rem;
+  margin: -5px;
+  padding: 5px;
 }
 @media (prefers-reduced-motion: reduce) {
   .carousel [data-carousel-track] {
@@ -5224,12 +5227,15 @@ quote-carousel [data-carousel-track] {
   scroll-behavior: smooth;
   -ms-scroll-snap-type: x mandatory;
       scroll-snap-type: x mandatory;
+  scroll-padding-inline: 5px;
   overscroll-behavior-x: contain;
   overflow-x: auto;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 1.44rem;
+  margin: -5px;
+  padding: 5px;
 }
 @media (prefers-reduced-motion: reduce) {
   quote-carousel [data-carousel-track] {
