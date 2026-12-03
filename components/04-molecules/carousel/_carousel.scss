@@ -13,13 +13,17 @@ $carousel-transition: color 0.3s ease;
   flex-direction: column;
   width: 100%;
 
+  // The track clips overflow, so it leaves room for the hover glow of tiles.
   [data-carousel-track] {
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: $box-shadow-glow-size;
     overscroll-behavior-x: contain;
     overflow-x: auto;
     display: flex;
     gap: $carousel-gap;
+    margin: (-$box-shadow-glow-size);
+    padding: $box-shadow-glow-size;
 
     @media (prefers-reduced-motion: reduce) {
       scroll-behavior: auto;

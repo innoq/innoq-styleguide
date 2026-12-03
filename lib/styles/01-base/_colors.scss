@@ -151,7 +151,8 @@ $brand-info: $brand-green-75;
 $brand-warn: $brand-yellow-75;
 
 // Gradients and Shadows
-$box-shadow-glow: 0 0 0 5px $brand-apricot-transparent;
+$box-shadow-glow-size: 5px;
+$box-shadow-glow: 0 0 0 $box-shadow-glow-size $brand-apricot-transparent;
 
 // Accessibility
 $outline-color: rgb(59, 153, 252);
