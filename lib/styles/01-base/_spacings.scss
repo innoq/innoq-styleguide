@@ -10,12 +10,14 @@ $spacer-md: ms(4); // ~24px
 $spacer-base: ms(8); // ~33px
 $spacer-lg: ms(12); // ~48px
 $spacer-xl: ms(15); // ~62px
-$spacer-xxl: ms(22); // ~112px
+$spacer-xl-plus: ms(19); // ~90px
+$spacer-xxl: ms(22); // ~119px
 
 //
 // Default Page Layout
 //
 $default-page-layout-content-width-xl: 90.25rem; // ~1444px, full-width
+$default-page-layout-content-width-lg: 68rem; // ~1088px, wide content rows such as teaser grids
 $default-page-layout-content-width-md: 50rem; // ~800px, main column width of articles
 
 $default-page-layout-margin: $spacer-md;
