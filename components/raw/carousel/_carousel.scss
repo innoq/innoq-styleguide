@@ -194,3 +194,136 @@ $carousel-transition: color 0.3s ease;
   color: $brand-gray-75;
   text-align: center;
 }
+
+// Progress segments: one per page, clickable, the current one fills while autoplay runs.
+$carousel-segment-width: 2.2rem;
+$carousel-segment-gap: 0.6rem;
+$carousel-segment-height: 2px;
+$carousel-segment-active-height: 4px;
+$carousel-segment-hit-height: 1.5rem;
+$carousel-segment-color: $brand-gray-75;
+$carousel-segment-hover-color: $brand-apricot;
+$carousel-segment-active-color: $brand-petrol;
+$carousel-toggle-size: 1.7rem;
+$carousel-toggle-icon-size: 0.6rem;
+
+.carousel__controls--progress {
+  flex-direction: column;
+  gap: $spacer-xxs;
+}
+
+.carousel__progress {
+  display: flex;
+  gap: $carousel-segment-gap;
+  justify-content: center;
+}
+
+.carousel__segment {
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+
+  width: $carousel-segment-width;
+  height: $carousel-segment-hit-height;
+  padding: 0;
+
+  appearance: none;
+  background: none;
+  border: 0;
+
+  &:focus-visible {
+    outline: 2px solid $carousel-control-active-color;
+    outline-offset: 2px;
+  }
+}
+
+.carousel__segment-fill {
+  position: relative;
+
+  overflow: hidden;
+  display: block;
+
+  width: 100%;
+  height: $carousel-segment-height;
+
+  background-color: $carousel-segment-color;
+
+  &::after {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+
+    background-color: $carousel-segment-active-color;
+  }
+
+  .carousel__segment:not([aria-current]):hover & {
+    background-color: $carousel-segment-hover-color;
+  }
+
+  [aria-current='true'] > & {
+    height: $carousel-segment-active-height;
+  }
+
+  [aria-current='true'] > &::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-autoplay]:not([data-paused]) [aria-current='true'] > &::after {
+      transform: scaleX(0);
+      animation: carousel-segment-fill var(--carousel-autoplay-duration, 8s) linear forwards;
+      animation-play-state: paused;
+    }
+
+    [data-autoplay][data-running] [aria-current='true'] > &::after {
+      animation-play-state: running;
+    }
+  }
+
+  @media (forced-colors: active) {
+    background-color: GrayText;
+
+    &::after {
+      background-color: Highlight;
+    }
+  }
+}
+
+.carousel__toggle {
+  order: 1;
+  width: $carousel-toggle-size;
+  height: $carousel-toggle-size;
+  border-color: $carousel-segment-color;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $carousel-control-active-color;
+  }
+
+  .carousel__icon {
+    width: $carousel-toggle-icon-size;
+    height: $carousel-toggle-icon-size;
+  }
+}
+
+.carousel__icon--toggle {
+  clip-path: polygon(10% 0, 40% 0, 40% 100%, 10% 100%, 10% 0, 60% 0, 90% 0, 90% 100%, 60% 100%, 60% 0);
+
+  [data-paused] & {
+    clip-path: polygon(20% 0, 95% 50%, 20% 100%);
+  }
+}
+
+@keyframes carousel-segment-fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}

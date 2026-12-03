@@ -296,11 +296,16 @@
   // components/04-molecules/carousel/carousel.js
   var REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
   var SCROLL_TOLERANCE = 2;
+  var DEFAULT_AUTOPLAY_DELAY = 8e3;
+  var MIN_AUTOPLAY_DELAY = 2e3;
   var DEFAULT_LABELS = {
     previous: "Zur\xFCck",
     next: "Weiter",
     slide: "Folie",
-    position: "{current} von {total}"
+    position: "{current} von {total}",
+    pause: "Automatischen Durchlauf anhalten",
+    play: "Automatischen Durchlauf starten",
+    progress: "Folie w\xE4hlen"
   };
   var Carousel = class extends HTMLElement {
     connectedCallback() {
@@ -309,6 +314,11 @@
       this.slides = [...this.track.children];
       if (this.slides.length < 2) return;
       this.motionQuery = window.matchMedia(REDUCED_MOTION);
+      this.querySelectorAll(":scope > .carousel__controls, :scope > .carousel__status").forEach(
+        (element) => element.remove()
+      );
+      this.removeAttribute("data-running");
+      this.removeAttribute("data-paused");
       this.describeSlides();
       this.createControls();
       this.handleScroll = () => this.scheduleUpdate();
@@ -316,17 +326,28 @@
       this.resizeObserver = new ResizeObserver(() => this.scheduleUpdate());
       this.resizeObserver.observe(this.track);
       this.update();
+      if (this.toggleButton) this.startAutoplay();
     }
     disconnectedCallback() {
       this.track?.removeEventListener("scroll", this.handleScroll);
       this.resizeObserver?.disconnect();
       this.resizeObserver = null;
+      this.stopAutoplay();
       cancelAnimationFrame(this.frame);
       this.controls?.remove();
       this.status?.remove();
       this.controls = null;
       this.status = null;
+      this.prevButton = null;
+      this.nextButton = null;
+      this.counter = null;
+      this.progress = null;
+      this.toggleButton = null;
+      this.currentIndex = void 0;
       this.classList.remove("carousel--enhanced", "carousel--static");
+      this.style.removeProperty("--carousel-autoplay-duration");
+      this.removeAttribute("data-running");
+      this.removeAttribute("data-paused");
     }
     label(key) {
       const attribute = `label${key[0].toUpperCase()}${key.slice(1)}`;
@@ -349,20 +370,35 @@
     createControls() {
       this.controls = document.createElement("div");
       this.controls.className = "carousel__controls";
-      this.prevButton = this.createButton("prev", this.label("previous"));
-      this.prevButton.addEventListener("click", () => this.step(-1));
-      this.nextButton = this.createButton("next", this.label("next"));
-      this.nextButton.addEventListener("click", () => this.step(1));
-      this.controls.append(this.prevButton);
-      if (this.hasAttribute("data-counter")) {
-        this.counter = document.createElement("span");
-        this.counter.className = "carousel__counter";
-        this.counter.setAttribute("aria-hidden", "true");
-        this.controls.append(this.counter);
+      if (this.hasAttribute("data-progress")) {
+        this.progress = document.createElement("div");
+        this.progress.className = "carousel__progress";
+        this.progress.setAttribute("role", "group");
+        this.progress.setAttribute("aria-label", this.label("progress"));
+        this.controls.classList.add("carousel__controls--progress");
+        this.controls.append(this.progress);
+      } else {
+        this.prevButton = this.createButton("prev", this.label("previous"));
+        this.prevButton.addEventListener("click", () => this.interact(() => this.step(-1)));
+        this.nextButton = this.createButton("next", this.label("next"));
+        this.nextButton.addEventListener("click", () => this.interact(() => this.step(1)));
+        this.controls.append(this.prevButton);
+        if (this.hasAttribute("data-counter")) {
+          this.counter = document.createElement("span");
+          this.counter.className = "carousel__counter";
+          this.counter.setAttribute("aria-hidden", "true");
+          this.controls.append(this.counter);
+        }
+        this.controls.append(this.nextButton);
       }
-      this.controls.append(this.nextButton);
+      if (this.hasAttribute("data-autoplay")) {
+        this.toggleButton = this.createButton("toggle", this.label("pause"));
+        this.toggleButton.classList.add("carousel__toggle");
+        this.toggleButton.addEventListener("click", () => this.setPaused(!this.paused));
+        this.controls.prepend(this.toggleButton);
+      }
       this.status = document.createElement("p");
-      this.status.className = "sr-only";
+      this.status.className = "carousel__status sr-only";
       this.status.setAttribute("aria-live", "polite");
       this.track.before(this.controls);
       this.append(this.status);
@@ -395,12 +431,160 @@
     }
     step(direction) {
       const starts = this.pageStarts();
-      const target = Math.max(0, Math.min(this.currentPage(starts) + direction, starts.length - 1));
+      this.goTo(this.currentPage(starts) + direction, starts);
+    }
+    goTo(page, starts = this.pageStarts(), announce = true) {
+      const target = Math.max(0, Math.min(page, starts.length - 1));
       this.track.scrollTo({
         left: starts[target],
         behavior: this.motionQuery.matches ? "auto" : "smooth"
       });
-      this.status.textContent = this.fillIn(this.label("position"), target + 1, starts.length);
+      if (announce) this.status.textContent = this.fillIn(this.label("position"), target + 1, starts.length);
+    }
+    // Manual navigation stops the automatic rotation until play is pressed.
+    interact(action) {
+      if (this.toggleButton && !this.paused) this.setPaused(true);
+      action();
+    }
+    startAutoplay() {
+      const delay = Number.parseInt(this.dataset.autoplay, 10);
+      this.delay = delay >= MIN_AUTOPLAY_DELAY ? delay : DEFAULT_AUTOPLAY_DELAY;
+      this.style.setProperty("--carousel-autoplay-duration", `${this.delay}ms`);
+      this.remaining = this.delay;
+      this.running = false;
+      this.hovered = false;
+      this.focused = false;
+      this.touching = false;
+      this.swiped = false;
+      this.visible = false;
+      const set = (key, value) => () => {
+        this[key] = value;
+        this.syncAutoplay();
+      };
+      this.handlePointerEnter = set("hovered", true);
+      this.handlePointerLeave = set("hovered", false);
+      this.handleFocusIn = (event) => {
+        this.focused = event.target !== this.toggleButton;
+        this.syncAutoplay();
+      };
+      this.handleFocusOut = (event) => {
+        const next = event.relatedTarget;
+        this.focused = Boolean(next) && this.contains(next) && next !== this.toggleButton;
+        this.syncAutoplay();
+      };
+      this.handleTouchStart = () => {
+        this.touching = true;
+        this.swiped = true;
+        this.syncAutoplay();
+      };
+      this.handleTouchEnd = set("touching", false);
+      this.handleWheel = (event) => {
+        if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) this.interact(() => {
+        });
+      };
+      this.handleVisibility = () => this.syncAutoplay();
+      this.track.addEventListener("pointerenter", this.handlePointerEnter);
+      this.track.addEventListener("pointerleave", this.handlePointerLeave);
+      this.addEventListener("focusin", this.handleFocusIn);
+      this.addEventListener("focusout", this.handleFocusOut);
+      this.track.addEventListener("touchstart", this.handleTouchStart, { passive: true });
+      this.track.addEventListener("touchend", this.handleTouchEnd);
+      this.track.addEventListener("touchcancel", this.handleTouchEnd);
+      this.track.addEventListener("wheel", this.handleWheel, { passive: true });
+      document.addEventListener("visibilitychange", this.handleVisibility);
+      this.intersectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          this.visible = entry.isIntersecting;
+          this.syncAutoplay();
+        },
+        { threshold: 0.5 }
+      );
+      this.intersectionObserver.observe(this);
+      this.setPaused(this.motionQuery.matches);
+    }
+    stopAutoplay() {
+      clearTimeout(this.timer);
+      this.timer = null;
+      this.running = false;
+      this.intersectionObserver?.disconnect();
+      this.intersectionObserver = null;
+      if (!this.handlePointerEnter) return;
+      this.track.removeEventListener("pointerenter", this.handlePointerEnter);
+      this.track.removeEventListener("pointerleave", this.handlePointerLeave);
+      this.removeEventListener("focusin", this.handleFocusIn);
+      this.removeEventListener("focusout", this.handleFocusOut);
+      this.track.removeEventListener("touchstart", this.handleTouchStart);
+      this.track.removeEventListener("touchend", this.handleTouchEnd);
+      this.track.removeEventListener("touchcancel", this.handleTouchEnd);
+      this.track.removeEventListener("wheel", this.handleWheel);
+      document.removeEventListener("visibilitychange", this.handleVisibility);
+      this.handlePointerEnter = null;
+    }
+    setPaused(paused) {
+      this.paused = paused;
+      this.toggleAttribute("data-paused", paused);
+      this.toggleButton.setAttribute("aria-label", this.label(paused ? "play" : "pause"));
+      if (paused) this.remaining = this.delay;
+      this.syncAutoplay();
+    }
+    // A pausable timer; the progress fill animation runs only while [data-running] is set.
+    syncAutoplay() {
+      const held = this.hovered || this.focused || this.touching;
+      const running = !this.paused && !held && this.visible && !document.hidden && !this.classList.contains("carousel--static");
+      if (running === this.running) return;
+      this.running = running;
+      this.toggleAttribute("data-running", running);
+      if (running) {
+        this.armTimer();
+      } else {
+        clearTimeout(this.timer);
+        this.remaining = Math.max(0, this.remaining - (performance.now() - this.timerStart));
+      }
+    }
+    armTimer() {
+      clearTimeout(this.timer);
+      this.timerStart = performance.now();
+      this.timer = setTimeout(() => this.advance(), this.remaining);
+    }
+    advance() {
+      this.swiped = false;
+      const starts = this.pageStarts();
+      const current = this.currentPage(starts);
+      this.goTo(current + 1 < starts.length ? current + 1 : 0, starts, false);
+      this.restartAutoplay();
+    }
+    // Called when the visible page changes, however that happened.
+    restartAutoplay() {
+      if (!this.toggleButton) return;
+      this.remaining = this.delay;
+      if (this.running) this.armTimer();
+    }
+    renderProgress(count, current) {
+      if (this.progress.children.length !== count) {
+        const focusedIndex = [...this.progress.children].indexOf(document.activeElement);
+        this.progress.replaceChildren(
+          ...Array.from({ length: count }, (_, index) => {
+            const segment = document.createElement("button");
+            segment.type = "button";
+            segment.className = "carousel__segment";
+            const ownLabel = count === this.slides.length && this.slides[index].dataset.carouselLabel;
+            segment.setAttribute(
+              "aria-label",
+              ownLabel || `${this.label("slide")} ${this.fillIn(this.label("position"), index + 1, count)}`
+            );
+            segment.innerHTML = '<span class="carousel__segment-fill"></span>';
+            segment.addEventListener("click", () => this.interact(() => this.goTo(index)));
+            return segment;
+          })
+        );
+        if (focusedIndex >= 0) this.progress.children[Math.min(focusedIndex, count - 1)].focus();
+        this.currentIndex = void 0;
+      }
+      ;
+      [...this.progress.children].forEach((segment, index) => {
+        if (index === current) segment.setAttribute("aria-current", "true");
+        else segment.removeAttribute("aria-current");
+      });
     }
     scheduleUpdate() {
       cancelAnimationFrame(this.frame);
@@ -412,12 +596,21 @@
       const scrollable = maxScroll > SCROLL_TOLERANCE;
       this.controls.hidden = !scrollable;
       this.classList.toggle("carousel--static", !scrollable);
+      if (this.handlePointerEnter) this.syncAutoplay();
       if (!scrollable) return;
-      this.prevButton.disabled = scrollLeft <= SCROLL_TOLERANCE;
-      this.nextButton.disabled = scrollLeft >= maxScroll - SCROLL_TOLERANCE;
-      if (this.counter) {
-        const starts = this.pageStarts();
-        this.counter.textContent = `${this.currentPage(starts) + 1} / ${starts.length}`;
+      if (this.prevButton) {
+        this.prevButton.disabled = scrollLeft <= SCROLL_TOLERANCE;
+        this.nextButton.disabled = scrollLeft >= maxScroll - SCROLL_TOLERANCE;
+      }
+      if (!this.counter && !this.progress && !this.toggleButton) return;
+      const starts = this.pageStarts();
+      const current = this.currentPage(starts);
+      if (this.counter) this.counter.textContent = `${current + 1} / ${starts.length}`;
+      if (this.progress) this.renderProgress(starts.length, current);
+      if (current !== this.currentIndex) {
+        if (this.swiped && this.currentIndex !== void 0 && this.toggleButton && !this.paused) this.setPaused(true);
+        this.currentIndex = current;
+        this.restartAutoplay();
       }
     }
   };

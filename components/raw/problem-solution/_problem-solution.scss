@@ -1,0 +1,100 @@
+$problem-solution-breakpoint: $grid-breakpoint-md-lg;
+$problem-solution-border-width: 3px;
+$problem-solution-arrow-width: 2.5px;
+$problem-solution-quote-font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+
+.problem-solution {
+  display: grid;
+  gap: $spacer-md;
+  align-items: center;
+
+  @media screen and (min-width: $problem-solution-breakpoint) {
+    grid-template-columns: minmax(0, 0.88fr) minmax(6rem, 0.2fr) minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.problem-solution__label {
+  @extend %heading-font-bold;
+
+  margin: 0 0 $spacer-sm;
+  font-size: 0.95rem;
+  color: $brand-petrol-75;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.problem-solution__problem {
+  padding-left: 1.6rem;
+  border-left: $problem-solution-border-width solid $brand-apricot;
+}
+
+.problem-solution__quote {
+  margin: 0;
+
+  font-family: $font-family-serif;
+  font-size: $problem-solution-quote-font-size;
+  font-style: italic;
+  line-height: 1.4;
+  color: $brand-petrol;
+}
+
+.problem-solution__arrow {
+  display: none;
+  color: $brand-apricot;
+
+  @media screen and (min-width: $problem-solution-breakpoint) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.problem-solution__arrow-line {
+  flex: 1;
+
+  height: $problem-solution-arrow-width;
+  margin-right: -5px;
+
+  background-color: currentcolor;
+  border-radius: 2px;
+}
+
+.problem-solution__arrow-head {
+  flex: none;
+}
+
+.problem-solution__solution {
+  padding: $spacer-base;
+  color: $brand-white;
+  background-color: $brand-petrol;
+
+  @media screen and (min-width: $problem-solution-breakpoint) {
+    padding: 3.2rem 3.4rem;
+  }
+
+  .problem-solution__label {
+    margin-bottom: 1.6rem;
+    color: $brand-apricot;
+  }
+}
+
+.problem-solution__headline {
+  margin: 0 0 1.4rem;
+  color: $brand-white;
+}
+
+.problem-solution__text {
+  margin: 0 0 1.9rem;
+  font-family: $font-family-sans-serif;
+  color: $brand-white;
+}
+
+.problem-solution-carousel {
+  [data-carousel-track] {
+    align-items: center;
+  }
+
+  .carousel__controls {
+    margin-top: $spacer-xl;
+  }
+}
