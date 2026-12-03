@@ -76,3 +76,40 @@
     min-height: 20rem;
   }
 }
+
+$landing-page-header-compact-padding: 4rem;
+
+.landing-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacer-sm;
+  justify-content: center;
+  padding-top: $spacer-xs;
+
+  .btn {
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.landing-page-header--compact {
+  margin-bottom: 0;
+
+  @media screen and (min-width: $grid-breakpoint-md) {
+    min-height: 0;
+    margin-bottom: 0;
+    padding-top: $spacer-md;
+
+    .landing-page-header__body {
+      padding: $landing-page-header-compact-padding clamp(#{$spacer-base}, 5vw, #{$landing-page-header-compact-padding});
+    }
+
+    .landing-page-header__title {
+      padding-bottom: $spacer-md;
+    }
+
+    .landing-page-header__text {
+      margin-bottom: $spacer-base;
+    }
+  }
+}

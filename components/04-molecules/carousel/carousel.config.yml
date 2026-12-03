@@ -1,0 +1,42 @@
+title: Carousel
+status: ready
+context:
+  slides:
+    - caption: Versicherung
+      headline: Einheitliche Security- und Compliance-Prozesse
+      background: bg-image-edition-12
+    - caption: Immobilien
+      headline: Antworten statt Suchergebnisse mit generativer KI
+      background: bg-image-edition-07
+    - caption: Bildung
+      headline: Aufbau einer Lernplattform
+      background: bg-image-edition-27
+    - caption: Datenmanagement
+      headline: Data Governance ohne Handbremse
+      background: bg-image-edition-01
+    - caption: Öffentliche Verwaltung
+      headline: UX als Treiber für Software-Modernisierung
+      background: bg-image-edition-12
+    - caption: E-Commerce
+      headline: Eine moderne Architektur für zuverlässige Blumengrüße
+      background: bg-image-edition-07
+notes: |
+  Scroll-snap carousel with progressive enhancement. Without JavaScript the
+  track is a horizontally scrollable list with a visible scrollbar.
+
+  The `<content-carousel>` element adds previous/next buttons above the track in
+  the DOM (shown below it), an optional page counter (`data-counter`) and a
+  polite live region. Buttons move one page at a time and are disabled at both
+  ends; nothing moves on its own. Controls are hidden when everything fits.
+
+  Every child of `[data-carousel-track]` is a slide and gets `role="group"`,
+  `aria-roledescription` and a position label unless it already has them.
+
+  Modifiers:
+  - `carousel--two-up`: two slides per page from the md breakpoint.
+  - `carousel--side-controls`: arrows left and right of the track (below it on
+    small screens), slides keep their own height and align to the top. The track
+    is as tall as the tallest slide, so the page never jumps.
+
+  Labels (`data-label-previous`, `data-label-next`, `data-label-slide`,
+  `data-label-position` with `{current}`/`{total}`) default to German.

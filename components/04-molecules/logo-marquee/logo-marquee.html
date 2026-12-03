@@ -1,0 +1,11 @@
+<logo-marquee class="logo-marquee">
+    <div class="logo-marquee__window">
+        <div class="logo-marquee__track">
+            <ul class="logo-marquee__list" data-marquee-list role="list" aria-label="Kunden von INNOQ">
+                {{#each logos}}
+                <li><img class="logo-marquee__logo" src="{{ path this.src }}" alt="{{this.alt}}"></li>
+                {{/each}}
+            </ul>
+        </div>
+    </div>
+</logo-marquee>

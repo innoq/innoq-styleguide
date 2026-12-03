@@ -1,0 +1,17 @@
+<content-carousel class="carousel carousel--two-up" data-counter role="region" aria-roledescription="Karussell" aria-label="Success Stories">
+    <div class="carousel__track" data-carousel-track>
+        {{#each slides}}
+        <a href="#" class="case-tile-teaser {{this.background}}">
+            <div class="case-tile-teaser__content">
+                <div class="case-tile-teaser__body">
+                    <span class="case-tile-teaser__caption">{{this.caption}}</span>
+                    <h3 class="case-tile-teaser__headline">{{this.headline}}</h3>
+                </div>
+                <div class="case-tile-teaser__goto">
+                    <span class="link-teaser">Zur Success Story</span>
+                </div>
+            </div>
+        </a>
+        {{/each}}
+    </div>
+</content-carousel>

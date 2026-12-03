@@ -1,0 +1,8 @@
+title: Text Image Box
+status: ready
+notes: |
+  A white box with text and a photo side by side, for sections like „Warum
+  INNOQ?“. Put the image first in the markup and add `text-image-box--mirrored`
+  for the photo on the left. Photos are slightly darkened; any petrol tint of
+  a `bg-image-*` class is switched off. `text-image-box__image--landscape`
+  shows the photo in 4:3 above the text on small screens.

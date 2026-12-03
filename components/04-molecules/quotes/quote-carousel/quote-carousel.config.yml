@@ -5,6 +5,7 @@ context:
     - text: "Mit INNOQ haben wir einen innovativen Partner gefunden, der uns mit seiner kompetenten Beratung und professionellen Umsetzung eine wichtige Stütze unseres Geschäfts ist."
       author: "Heribert Innoq"
       role: "Senior Consultant"
+      avatar: "/assets/example-content/heribert.jpg"
     - text: "Die Zusammenarbeit mit INNOQ war von Anfang an durch hohe Professionalität und partnerschaftliches Miteinander geprägt."
       author: "Maria Beispiel"
       role: "CTO, Beispiel GmbH"
@@ -12,7 +13,11 @@ context:
       author: "Thomas Muster"
       role: "Head of IT, Muster AG"
 notes: |
-  CSS Scroll Snap based carousel with progressive JS enhancement.
-  Works as a scrollable container without JavaScript.
-  The `<quote-carousel>` custom element adds prev/next buttons and dot navigation.
-  Uses IntersectionObserver to track the visible slide.
+  A `carousel` for quotes (see the Carousel component), used by the CMS snippet
+  `<quote-carousel>`. It always uses the side-controls layout: arrows left and
+  right of the quote (below it on small screens), no counter, no autoplay.
+  Every quote starts at the top; the area is as tall as the longest quote, so
+  the page does not jump and the avatar stays right below its quote.
+
+  JavaScript: `dist/js/components/quote-carousel.js` exports `QuoteCarousel`,
+  a subclass of `Carousel`, so existing imports keep working.

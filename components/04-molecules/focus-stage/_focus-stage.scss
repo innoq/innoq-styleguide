@@ -1,0 +1,176 @@
+$focus-stage-max-width: 68rem;
+$focus-stage-gap: $spacer-md;
+$focus-main-min-height: 26rem;
+$focus-main-image-space: 11rem;
+$focus-main-body-width: 62%;
+$focus-main-text-max-width: 27rem;
+$focus-main-shade: rgba(0, 0, 0, 0.15);
+$focus-card-image-share: 38%;
+$focus-card-image-min-height: 11rem;
+
+.focus-stage {
+  display: grid;
+  gap: $focus-stage-gap;
+  width: 100%;
+  max-width: $focus-stage-max-width;
+  margin: 0 auto;
+}
+
+.focus-stage__secondary {
+  display: grid;
+  gap: $focus-stage-gap;
+
+  @media screen and (min-width: $grid-breakpoint-md) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  }
+}
+
+.focus-main {
+  position: relative;
+
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+
+  min-height: $focus-main-min-height;
+  padding: $focus-main-image-space $spacer-sm $spacer-sm;
+
+  color: $brand-secondary;
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-blend-mode: normal;
+
+  &::before {
+    content: '';
+
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+
+    background-color: $focus-main-shade;
+  }
+
+  @media screen and (min-width: $grid-breakpoint-md-lg) {
+    align-items: center;
+    padding: $spacer-lg;
+  }
+}
+
+.focus-main__body {
+  @extend %heading-font-regular;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  width: 100%;
+  padding: $spacer-md $spacer-md $spacer-base;
+
+  background-color: $brand-white;
+
+  @media screen and (min-width: $grid-breakpoint-md-lg) {
+    width: $focus-main-body-width;
+    padding: $spacer-lg $spacer-lg + $spacer-xxs;
+  }
+}
+
+.focus-main__title {
+  @extend %heading-font-heavy;
+
+  margin: 0 0 $spacer-sm;
+  font-size: $font-size-xl;
+  line-height: 1.2;
+  color: inherit;
+
+  a,
+  a:hover,
+  a:focus {
+    color: inherit;
+    text-decoration: none;
+    background: none;
+  }
+
+  @media screen and (min-width: $grid-breakpoint-md-lg) {
+    font-size: ms(11);
+  }
+}
+
+.focus-main__text {
+  max-width: $focus-main-text-max-width;
+  margin: 0 0 $spacer-md;
+
+  font-family: inherit;
+  font-size: $font-size-sm;
+  line-height: 1.5;
+  color: inherit;
+  text-wrap: pretty;
+}
+
+.focus-main__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacer-xs;
+}
+
+.focus-card {
+  @extend %link-unstyled;
+  @extend %heading-font-regular;
+
+  display: grid;
+  grid-template-columns: $focus-card-image-share minmax(0, 1fr);
+
+  color: $brand-secondary;
+
+  background-color: $brand-white;
+
+  &:hover,
+  &:focus {
+    color: $brand-secondary;
+    text-decoration: none;
+  }
+}
+
+.focus-card__image {
+  min-height: $focus-card-image-min-height;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.focus-card__body {
+  display: flex;
+  flex-direction: column;
+  padding: $focus-stage-gap;
+}
+
+.focus-card__caption {
+  @extend %heading-font-bold;
+
+  margin-bottom: $spacer-xs;
+  font-size: $font-size-xs;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.focus-card__title {
+  @extend %heading-font-heavy;
+
+  margin: 0 0 $spacer-xs;
+  font-size: $font-size-md;
+  line-height: 1.25;
+  color: inherit;
+}
+
+.focus-card__text {
+  margin: 0 0 $focus-stage-gap;
+  font-family: inherit;
+  font-size: $font-size-base;
+  line-height: 1.45;
+}
+
+.focus-card__link {
+  align-self: flex-start;
+  margin-top: auto;
+}

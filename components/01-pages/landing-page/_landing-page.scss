@@ -1,5 +1,32 @@
+$landing-page-intro-max-width: 44rem;
+
 .landing-page {
   .service-intro-grid {
     margin-top: $spacer-xl;
   }
+
+  .teaser-section-heading {
+    display: table;
+    margin: 0 auto $spacer-base;
+    padding: 0 $spacer-xxs $spacer-xxs;
+    font-size: $font-size-md;
+    letter-spacing: 0.04em;
+  }
+}
+
+.section-intro {
+  @extend %body-font-italic;
+
+  max-width: $landing-page-intro-max-width;
+  margin: 0 auto $spacer-lg;
+
+  font-size: $font-size-md;
+  line-height: 1.5;
+  color: $brand-secondary;
+  text-align: center;
+}
+
+.section-more {
+  margin: $spacer-md 0 0;
+  text-align: center;
 }

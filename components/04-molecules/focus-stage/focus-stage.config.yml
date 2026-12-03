@@ -1,0 +1,10 @@
+title: Focus Stage
+status: ready
+notes: |
+  „Im Fokus“ on the home page: one main card (`focus-main`) across the full
+  width, followed by up to two small cards (`focus-card`). It copes with one,
+  two or three entries: a single small card spans the full width.
+
+  The main card takes a background class (e.g. `bg-image-edition-27`) or an
+  inline background image, the white text box keeps a fixed width on desktop.
+  Small cards are links as a whole, the text link only shows that they are.

@@ -1,0 +1,25 @@
+title: Logo Marquee
+status: ready
+context:
+  logos:
+    - src: /assets/logos/edition-02/svg/innoq-logo--apricotpetrol.svg
+      alt: INNOQ
+    - src: /assets/logos/edition-02/svg/innoq-logo--apricotpetrol.svg
+      alt: INNOQ
+    - src: /assets/logos/edition-02/svg/innoq-logo--apricotpetrol.svg
+      alt: INNOQ
+    - src: /assets/logos/edition-02/svg/innoq-logo--apricotpetrol.svg
+      alt: INNOQ
+    - src: /assets/logos/edition-02/svg/innoq-logo--apricotpetrol.svg
+      alt: INNOQ
+    - src: /assets/logos/edition-02/svg/innoq-logo--apricotpetrol.svg
+      alt: INNOQ
+notes: |
+  A slowly running band of customer logos (one pass in 90s, set
+  `--logo-marquee-duration` to change it). Without JavaScript, and with
+  `prefers-reduced-motion`, the logos stand still and wrap centered.
+
+  The `<logo-marquee>` element clones the list once (`aria-hidden`, empty alt
+  texts) for a seamless loop and adds a pause/play button (WCAG 2.2.2).
+  Hovering or focusing the band pauses it as well. Button labels come from
+  `data-label-pause` and `data-label-play`.
