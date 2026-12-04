@@ -1,0 +1,48 @@
+title: Service Split
+status: ready
+context:
+  title: Unsere Leistungen
+  text: Wir unterstützen Sie dort, wo Ihre Teams heute am meisten Zeit verlieren, bei Plattformen, Betrieb und Cloud. Jede Leistung können Sie einzeln buchen oder mit anderen kombinieren.
+  cta: Sprechen Sie uns an
+  boxes:
+    - id: interne-entwicklungsplattformen
+      image: bg-image-edition-03
+      title: Interne Entwicklungsplattformen
+      benefit: Wiederkehrende Infrastrukturarbeit wird Self-Service, und Ihre Teams kommen wieder zum Entwickeln.
+      items:
+        - Analyse, wo wiederkehrende Aufgaben Ihre Teams am meisten bremsen
+        - Gezielter Ausbau Ihrer bestehenden Plattform oder schrittweiser Neuaufbau
+        - Self-Service-Abläufe für Umgebungen, Pipelines und Freigaben
+      link: Zu den buchbaren Angeboten
+    - id: software-zuverlaessig-betreiben
+      image: bg-image-edition-07
+      title: Software zuverlässig betreibbar machen
+      benefit: Was in der Testumgebung funktioniert, läuft auch in Produktion.
+      items:
+        - Klare Zielarchitektur und gemeinsame Standards für Umgebungen und Deployments
+        - Reproduzierbare Umgebungen statt Handarbeit
+        - Automatisierte Build-, Deployment- und Testschritte
+      link: Zu den buchbaren Angeboten
+    - id: cloud-strategie-migration
+      image: bg-image-edition-01
+      title: Cloud-Strategie und Migration
+      benefit: Ihre Migration kommt zu einem Ende, und Sie betreiben nichts mehr doppelt.
+      items:
+        - Prüfung von Zielarchitektur und Abhängigkeiten
+        - Plan für die verbleibenden Migrationsschritte
+        - Begleitung Ihrer Teams bis zum Abschluss
+notes: |
+  Two columns from 60rem: on the left a heading, a short text and a CTA that
+  stay in view while the boxes on the right scroll past; on the right a stack
+  of `service-box`es. Below 60rem everything stacks and nothing sticks.
+
+  A `service-box` has a heading, a lead sentence (`service-box__benefit`), a
+  list with apricot check marks (`service-box__list`) and an optional
+  `link-teaser` with `service-box__link`. Add `service-box--image` together
+  with a `bg-image-*` class to frame the box with that image; the content sits
+  on an almost opaque white panel. An `id` on the box lets other parts of the
+  page link to it.
+
+  Sticky positioning does not work inside an element with `overflow: hidden`,
+  such as a `stripe`. Place the component outside a stripe if the intro
+  should stay in view.

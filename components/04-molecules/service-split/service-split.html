@@ -1,0 +1,27 @@
+<div class="service-split">
+    <div class="service-split__intro">
+        <div class="service-split__sticky">
+            <h2>{{title}}</h2>
+            <p>{{text}}</p>
+            <a class="btn btn--cta" href="#">{{cta}}</a>
+        </div>
+    </div>
+    <div class="service-split__boxes">
+        {{#each boxes}}
+        <div class="service-box{{#if this.image}} service-box--image {{this.image}}{{/if}}" id="{{this.id}}">
+            <div class="service-box__content">
+                <h3>{{this.title}}</h3>
+                <p class="service-box__benefit">{{this.benefit}}</p>
+                <ul class="service-box__list">
+                    {{#each this.items}}
+                    <li>{{this}}</li>
+                    {{/each}}
+                </ul>
+                {{#if this.link}}
+                <a class="link-teaser service-box__link" href="#">{{this.link}}</a>
+                {{/if}}
+            </div>
+        </div>
+        {{/each}}
+    </div>
+</div>
