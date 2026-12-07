@@ -1,0 +1,120 @@
+$service-split-breakpoint: $grid-breakpoint-md-lg;
+$service-split-gap-wide: 5rem;
+$service-box-padding-y-wide: 2.6rem;
+$service-box-content-background: rgba($brand-white, 0.96);
+$service-box-benefit-font-size: 1.15em;
+$service-box-check-width: 1.05rem;
+$service-box-check-height: 0.85rem;
+$service-box-check-offset: 0.3em;
+$service-box-check-icon: str-replace(
+  url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'%3E%3Cpath d='M1 6 L5 9.5 L13 1' fill='none' stroke='#{$brand-apricot}' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+  '#',
+  '%23'
+);
+
+.service-split {
+  display: grid;
+  gap: $spacer-lg;
+  width: 100%;
+
+  @media screen and (min-width: $service-split-breakpoint) {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: $service-split-gap-wide;
+  }
+}
+
+.service-split__sticky {
+  @media screen and (min-width: $service-split-breakpoint) {
+    position: sticky;
+    top: $spacer-lg;
+  }
+
+  h2 {
+    margin-bottom: $spacer-md;
+  }
+
+  p {
+    margin: 0 0 $spacer-base;
+  }
+}
+
+.service-box {
+  h3 {
+    margin: 0 0 $spacer-sm;
+    color: $brand-petrol;
+  }
+
+  p {
+    margin: 0;
+    font-family: $font-family-sans-serif;
+  }
+
+  .service-box__benefit {
+    margin-bottom: $spacer-sm;
+  }
+
+  + .service-box {
+    margin-top: $spacer-base;
+  }
+}
+
+.service-box--image {
+  padding: $spacer-sm;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  .service-box__content {
+    background-color: $service-box-content-background;
+  }
+}
+
+.service-box__content {
+  padding: $spacer-md;
+
+  @media screen and (min-width: $service-split-breakpoint) {
+    padding: $service-box-padding-y-wide $spacer-lg;
+  }
+}
+
+.service-box__benefit {
+  font-size: $service-box-benefit-font-size;
+  color: $brand-petrol;
+}
+
+.service-box__list {
+  @extend %list-unstyled;
+
+  margin: $spacer-md 0 0;
+
+  li {
+    position: relative;
+    padding-left: $spacer-base;
+    font-family: $font-family-sans-serif;
+
+    &::before {
+      content: '';
+
+      position: absolute;
+      top: $service-box-check-offset;
+      left: 0;
+
+      width: $service-box-check-width;
+      height: $service-box-check-height;
+
+      background-image: $service-box-check-icon;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+    }
+
+    + li {
+      margin-top: $spacer-sm;
+    }
+  }
+}
+
+.service-box__link {
+  display: inline-block;
+  margin-top: $spacer-md;
+}

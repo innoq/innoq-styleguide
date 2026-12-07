@@ -1,0 +1,38 @@
+$key-figures-breakpoint: $grid-breakpoint-md-lg;
+$key-figures-gap-wide: 2.5rem;
+$key-figures-number-font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+$key-figures-number-padding: 0.08em 0.35em;
+$key-figures-text-max-width: 24rem;
+
+.key-figures {
+  display: grid;
+  gap: $spacer-lg;
+  margin: $spacer-xl-plus 0;
+  text-align: center;
+
+  @media screen and (min-width: $key-figures-breakpoint) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $key-figures-gap-wide;
+  }
+}
+
+.key-figures__number {
+  @extend %heading-font-heavy;
+
+  display: inline-block;
+
+  padding: $key-figures-number-padding;
+
+  font-size: $key-figures-number-font-size;
+  line-height: 1.15;
+  color: $brand-petrol;
+
+  background-color: $brand-apricot;
+}
+
+.key-figures__text {
+  max-width: $key-figures-text-max-width;
+  margin: $spacer-md auto 0;
+  font-family: $font-family-sans-serif;
+  line-height: $paragraph-line-height;
+}

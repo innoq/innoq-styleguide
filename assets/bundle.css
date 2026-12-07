@@ -153,7 +153,7 @@ h4, .footnotes__list li::before, .date, .form-label--emphasized, .btn, .headings
 .triplet-divider__left, .textbox-sequence__header, .big-content-teaser__headline, .product-list-teaser__cta, .podcast-channel-teaser__title, .artist-list-teaser__title, .artist-list-teaser__edition__date, .cta-inline__heading, .cta-sidebar__heading, .tag-section__headline, .toc__heading, .superhero__title, .service-intro__header, long-quote > blockquote > p,
 super-quote > blockquote > p,
 .superquote > p,
-.longquote > p, .text-image-box__title, .focus-card__title, .focus-main__title, .event-month, .event-day, .link-teaser,
+.longquote > p, .text-image-box__title, .focus-card__title, .focus-main__title, .key-figures__number, .event-month, .event-day, .link-teaser,
 h6, .staff-header__profile__person__name, .podcast-teaser__headline, .content-teaser__header, .list-teaser__headline, .list-teaser-event__headline, .search-result__title, .card__content__body__headline,
 h3, .topic-teaser__header, .list-teaser-podcast__headline, .highlight-card__title, .section-heading--secondary, .teaser-section-heading,
 h2, .newsletter-optin__title, .wall-note__heading, .project-index__title, .section-heading--primary,
@@ -789,7 +789,7 @@ html {
 
 .tile-grid-sm,
 .tile-grid-md,
-.tile-grid-alternating-1-4, .search-result-list, .footer__list, .footer__offices__section__list, .cover__people, .toolbar, .client-projects, .toc__list, .social-media-bar, .slider__all, .share-section__list, .resource-list-item__author > li, .resource-list, .logo-marquee__list, .paginator__list, .dropdown__list, .detail-item__author > li, .card__header__tags, .tag-list, .list-unstyled, .tuple-list, ol:not([class]), .footnotes__list {
+.tile-grid-alternating-1-4, .search-result-list, .footer__list, .footer__offices__section__list, .cover__people, .toolbar, .client-projects, .toc__list, .social-media-bar, .slider__all, .share-section__list, .resource-list-item__author > li, .resource-list, .service-box__list, .logo-marquee__list, .paginator__list, .dropdown__list, .detail-item__author > li, .card__header__tags, .tag-list, .list-unstyled, .tuple-list, ol:not([class]), .footnotes__list {
   padding: 0;
   list-style: none;
   list-style-type: none;
@@ -5117,6 +5117,128 @@ logo-marquee[data-paused] .logo-marquee__track {
 }
 .problem-solution-carousel .carousel__controls {
   margin-top: 3.919104rem;
+}
+
+.service-split {
+  display: grid;
+  gap: 2.985984rem;
+  width: 100%;
+}
+@media screen and (min-width: 60rem) {
+  .service-split {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: 5rem;
+  }
+}
+
+@media screen and (min-width: 60rem) {
+  .service-split__sticky {
+    position: sticky;
+    top: 2.985984rem;
+  }
+}
+.service-split__sticky h2 {
+  margin-bottom: 1.44rem;
+}
+.service-split__sticky p {
+  margin: 0 0 2.0736rem;
+}
+
+.service-box h3 {
+  margin: 0 0 1rem;
+  color: #004153;
+}
+.service-box p {
+  margin: 0;
+  font-family: "FFMarkWebPro", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+}
+.service-box .service-box__benefit {
+  margin-bottom: 1rem;
+}
+.service-box + .service-box {
+  margin-top: 2.0736rem;
+}
+
+.service-box--image {
+  padding: 1rem;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+.service-box--image .service-box__content {
+  background-color: rgba(255, 255, 255, 0.96);
+}
+
+.service-box__content {
+  padding: 1.44rem;
+}
+@media screen and (min-width: 60rem) {
+  .service-box__content {
+    padding: 2.6rem 2.985984rem;
+  }
+}
+
+.service-box__benefit {
+  font-size: 1.15em;
+  color: #004153;
+}
+
+.service-box__list {
+  margin: 1.44rem 0 0;
+}
+.service-box__list li {
+  position: relative;
+  padding-left: 2.0736rem;
+  font-family: "FFMarkWebPro", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+}
+.service-box__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.3em;
+  left: 0;
+  width: 1.05rem;
+  height: 0.85rem;
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 11'%3E%3Cpath d='M1 6 L5 9.5 L13 1' fill='none' stroke='%23ff9c66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.service-box__list li + li {
+  margin-top: 1rem;
+}
+
+.service-box__link {
+  display: inline-block;
+  margin-top: 1.44rem;
+}
+
+.key-figures {
+  display: grid;
+  gap: 2.985984rem;
+  margin: 5.64350976rem 0;
+  text-align: center;
+}
+@media screen and (min-width: 60rem) {
+  .key-figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+.key-figures__number {
+  display: inline-block;
+  padding: 0.08em 0.35em;
+  font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+  line-height: 1.15;
+  color: #004153;
+  background-color: #ff9c66;
+}
+
+.key-figures__text {
+  max-width: 24rem;
+  margin: 1.44rem auto 0;
+  font-family: "FFMarkWebPro", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+  line-height: 1.52;
 }
 
 .focus-stage {
