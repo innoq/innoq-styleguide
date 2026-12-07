@@ -1,0 +1,17 @@
+title: Key Figures
+status: ready
+context:
+  figures:
+    - number: Max. 5
+      text: 'Stunden von der kritischen Fehlermeldung bis zum Fix in Produktion: Modernisierung im laufenden Betrieb eines Healthcare-IT-Anbieters.'
+    - number: '1.300'
+      text: 'Anwendungen eines Versicherers in einem Sicherheitsprozess: jede Lücke sichtbar, Zuständigkeiten geklärt – wie DORA es verlangt.'
+    - number: Bis zu 45 Mio.
+      text: 'Zugriffe pro Tag auf die Produktplattform eines Konsumgüterherstellers: vom Produktstart bis zur weltweiten Skalierung.'
+notes: |
+  Three key figures side by side from 60rem, stacked and centred below. Each
+  number sits on an apricot highlight, a short sentence explains it. Keep the
+  numbers short (a few characters), the text wraps at about 24rem.
+
+  The component brings its own vertical margin, so it can sit between two
+  text sections without an extra stripe.
