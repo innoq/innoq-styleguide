@@ -131,7 +131,8 @@ blockquote:not([class]) > p,
 }
 
 .topic-header__type, .standard-header__intro__label, .standard-header__type, .gradient-header__type, .footer__directions-link, .cover__author, .cover__type, .image-divider-right-content-textbox__text, .text-grid__heading, .text-card__name, .toolbar__link, .small-tile-teaser__type, .topic-teaser__cta, .podcast-author, .podcast-channel-teaser__link, .podcast-channel-teaser__caption, .artist-list-teaser__edition__type, .superhero__lead, .service-intro__text, .search-form__input, .share-section__link, .resource-list-item__author > li > a:focus, .resource-list-item__author > li > a:hover, .superquote__author,
-.longquote__author, .focus-card__caption, .problem-solution__label, .paginator__item, .info-note__highlight, .info-note__title, .infobox__teaser, .filter-select, .filter-label, .eyecatcher--social__text, .eyecatcher--event__text, .detail-item__author > li > a:focus, .detail-item__author > li > a:hover, .cta-section-long__name, .card__header__tag, .author-bio__name, .accordion summary, .tag-list__link, .table thead,
+.longquote__author, .focus-main__caption,
+.focus-card__caption, .problem-solution__label, .paginator__item, .info-note__highlight, .info-note__title, .infobox__teaser, .filter-select, .filter-label, .eyecatcher--social__text, .eyecatcher--event__text, .detail-item__author > li > a:focus, .detail-item__author > li > a:hover, .cta-section-long__name, .card__header__tag, .author-bio__name, .accordion summary, .tag-list__link, .table thead,
 .table tfoot, .bold-list > li, .tuple-list__label, ol:not([class]) > li::before, dl:not([class]) dt,
 dl dt, .checklist li, .type-label.secondary, .type-label.primary, .label, .label-big, pull-quote > blockquote,
 pull-quote > blockquote > p,
@@ -5260,8 +5261,6 @@ logo-marquee[data-paused] .logo-marquee__track {
 }
 
 .focus-main {
-  position: relative;
-  isolation: isolate;
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
@@ -5274,14 +5273,6 @@ logo-marquee[data-paused] .logo-marquee__track {
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  background-blend-mode: normal;
-}
-.focus-main::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.15);
 }
 @media screen and (min-width: 60rem) {
   .focus-main {
@@ -5381,6 +5372,7 @@ logo-marquee[data-paused] .logo-marquee__track {
   padding: 1.44rem;
 }
 
+.focus-main__caption,
 .focus-card__caption {
   margin-bottom: 0.5787037037rem;
   font-size: 0.9114583333rem;
@@ -6023,6 +6015,8 @@ super-quote > blockquote > p,
 }
 
 .service-intro {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   justify-self: center;
   width: 90%;
 }
