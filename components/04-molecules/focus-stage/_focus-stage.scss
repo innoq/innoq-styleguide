@@ -4,7 +4,6 @@ $focus-main-min-height: 26rem;
 $focus-main-image-space: 11rem;
 $focus-main-body-width: 62%;
 $focus-main-text-max-width: 27rem;
-$focus-main-shade: rgba(0, 0, 0, 0.15);
 $focus-card-image-share: 38%;
 $focus-card-image-min-height: 11rem;
 
@@ -26,9 +25,6 @@ $focus-card-image-min-height: 11rem;
 }
 
 .focus-main {
-  position: relative;
-
-  isolation: isolate;
   display: flex;
   align-items: flex-end;
 
@@ -40,17 +36,6 @@ $focus-card-image-min-height: 11rem;
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  background-blend-mode: normal;
-
-  &::before {
-    content: '';
-
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-
-    background-color: $focus-main-shade;
-  }
 
   @media screen and (min-width: $grid-breakpoint-md-lg) {
     align-items: center;
@@ -145,6 +130,7 @@ $focus-card-image-min-height: 11rem;
   padding: $focus-stage-gap;
 }
 
+.focus-main__caption,
 .focus-card__caption {
   @extend %heading-font-bold;
 

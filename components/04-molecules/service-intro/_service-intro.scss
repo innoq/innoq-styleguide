@@ -6,7 +6,10 @@
 .service-intro {
   @extend %link-unstyled;
 
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   justify-self: center;
+
   width: 90%;
 }
 
